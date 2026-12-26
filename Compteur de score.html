@@ -45,14 +45,11 @@
     display: grid; place-items: center; font-size: 28px; line-height: 1; letter-spacing: 0;
   }
   .equipes button:active, .niveaux button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--encre); }
-  #nouvelle { margin-top: 28px; background: var(--creme); border: 3px solid var(--encre); border-radius: 10px; padding: 12px 18px; font-weight: 600; }
-  #nouvelle.sur { background: #C9301F; color: var(--creme); }
 
   /* Score */
   #score { max-width: 960px; }
   .haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
   .haut h2 { font-size: 34px; color: var(--creme); -webkit-text-stroke: .1em var(--encre); paint-order: stroke fill; }
-  #retour { background: var(--creme); border: 3px solid var(--encre); border-radius: 10px; min-height: 44px; padding: 0 14px; font-weight: 600; }
   .niveaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
   .niveaux button {
     background: var(--creme); border: 3px solid var(--encre); border-radius: 12px; box-shadow: 4px 4px 0 var(--encre);
@@ -84,14 +81,6 @@
   .etat.ok { background: #8CCB3C; font-weight: 800; }
   .etat.non { background: #C9301F; color: var(--creme); font-weight: 700; }
   .aide { margin-top: 18px; background: var(--creme); border: 3px solid var(--encre); border-radius: 10px; padding: 9px 14px; font-size: 14px; line-height: 1.4; }
-  @media (max-width: 679px) {
-    #score { padding: 12px 14px 16px; }
-    .haut, .niveaux, .infos { margin-bottom: 10px; } .haut h2 { font-size: 28px; }
-    .infos { padding: 6px; font-size: 13px; } .infos b { font-size: 19px; }
-    .compteurs { gap: 10px; } .cp h3 { font-size: 16px; padding-top: 5px; }
-    .ligne { padding: 0 14px 6px; } .ligne button { width: 54px; height: 54px; } .ligne output { font-size: 52px; }
-    .etat { padding: 4px 6px; min-height: 0; font-size: 14px; border-top-width: 2px; } .aide { margin-top: 14px; font-size: 13px; }
-  }
   @media (min-width: 680px) {
     .equipes { grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .compteurs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -100,6 +89,36 @@
   }
   @media (min-width: 680px) and (max-width: 860px) { .ligne { padding-left: 10px; padding-right: 10px; } .ligne button { width: 54px; height: 54px; } .ligne output { font-size: 54px; min-width: 0; } }
   @media (min-width: 861px) and (min-height: 620px) { .ligne { padding: 34px 14px 38px; } .ligne output { font-size: 88px; } }
+  /* Validation et conséquences */
+  .gros {
+    display: block; width: 100%; margin-top: 16px; padding: 12px 14px 9px; font-size: 27px; background: #8CCB3C;
+    border: 4px solid var(--encre); border-radius: 14px; box-shadow: 5px 5px 0 var(--encre);
+  }
+  .gros:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--encre); }
+  .gros:disabled { background: #D9DCE4; color: #5E6680; cursor: default; transform: none; }
+  #bilan { margin-top: 16px; display: grid; gap: 12px; scroll-margin: 12px; }
+  .csq { display: flex; align-items: center; gap: 14px; border: 4px solid var(--encre); border-radius: 14px; padding: 10px 14px; text-align: left; line-height: 1.3; font-size: 15px; font-weight: 500; }
+  .csq > svg { width: 50px; height: 50px; flex: none; }
+  .csq small { display: block; font-size: 13px; font-weight: 700; }
+  .csq strong { display: block; font: 400 25px/1.1 'Bangers', sans-serif; letter-spacing: .03em; }
+  .csq em { display: block; font-style: normal; font-weight: 700; font-size: 13px; margin-top: 2px; }
+  #bilan .csq { box-shadow: 5px 5px 0 var(--encre); }
+
+  .lien { background: var(--creme); border: 3px solid var(--encre); border-radius: 10px; min-height: 44px; padding: 0 16px; font-weight: 600; }
+  .bas { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .lien.sur { background: #C9301F; color: var(--creme); }
+  @media (min-width: 680px) {
+    #bilan { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 679px) {
+    #score { padding: 12px 14px 16px; }
+    .haut, .niveaux, .infos { margin-bottom: 10px; } .haut h2 { font-size: 28px; }
+    .infos { padding: 6px; font-size: 13px; } .infos b { font-size: 19px; }
+    .compteurs { gap: 10px; } .cp h3 { font-size: 16px; padding-top: 5px; }
+    .ligne { padding: 0 14px 6px; } .ligne button { width: 54px; height: 54px; } .ligne output { font-size: 52px; }
+    .etat { padding: 4px 6px; min-height: 0; font-size: 14px; border-top-width: 2px; } .aide { margin-top: 14px; font-size: 13px; }
+  }
+
   /* Téléphone tenu en largeur : on demande de le redresser (une page web ne peut pas bloquer la rotation) */
   #tourner { display: none; }
   @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
@@ -118,24 +137,39 @@
   <h1 class="b">Jeu des centrales</h1>
   <p class="choix">Choisissez votre équipe</p>
   <div class="equipes" id="equipes"></div>
-  <button id="nouvelle" type="button">Nouvelle partie</button>
+  <div class="bas"><button id="nouvelle" class="lien" type="button">Nouvelle partie</button></div>
 </main>
 
 <main id="score" hidden>
-  <div class="haut"><h2 class="b" id="nomEquipe"></h2><button id="retour" type="button">Changer d’équipe</button></div>
+  <div class="haut"><h2 class="b" id="nomEquipe"></h2><button id="retour" class="lien" type="button">Changer d’équipe</button></div>
   <div class="niveaux" id="niveaux"></div>
   <div class="infos" id="infos"></div>
   <div class="compteurs" id="compteurs"></div>
+  <button id="valider" class="gros b" type="button">Valider notre score</button>
+  <div id="bilan" aria-live="polite" hidden></div>
   <p class="aide">Un événement <b>réduit</b> la production à atteindre ? Ajoutez ce nombre à votre production. Il l’<b>augmente</b> ? Retirez-le.</p>
 </main>
 
 <script>
 // ---- Réglages du jeu (mêmes valeurs que la fiche de score) ----
+// impact : dernière valeur « correcte », puis dernière valeur « inquiétante »
 const NIVEAUX = [
-  { nom: "Ville",  production: 6,  energie: 6,  maximum: 10 },
-  { nom: "Région", production: 16, energie: 13, maximum: 20 },
-  { nom: "Pays",   production: 40, energie: 32, maximum: 44 },
+  { nom: "Ville",  production: 6,  energie: 6,  maximum: 10, impact: [5, 9],
+    nature: ["Air pur, nature préservée.", "Une odeur de fumée flotte sur la ville.", "Les habitants toussent, le linge est noir de suie."] },
+  { nom: "Région", production: 16, energie: 13, maximum: 20, impact: [9, 14],
+    nature: ["On respire bien dans toute la région.", "Un brouillard de pollution s’installe certains jours.", "Pics de pollution : de plus en plus d’enfants sont asthmatiques."] },
+  { nom: "Pays",   production: 40, energie: 32, maximum: 44, impact: [24, 30],
+    nature: ["L’impact est réel, mais il reste limité.", "Les étés sont plus chauds, les sécheresses plus fréquentes.", "Canicules, inondations, espèces menacées."] },
 ];
+// Conditions de vie : écart de budget minimum pour chaque cran, du meilleur au pire
+const VIE = [
+  [3, "Nette amélioration", "Nouvelle école, soins gratuits.", "#4DAF5E", 3],
+  [0, "Comme prévu", "Tout est financé comme prévu.", "#A9D65C", 1.6],
+  [-3, "Un peu dégradées", "Moins de bus, travaux reportés.", "#FFD23F", 0],
+  [-6, "Dégradées", "Des services ferment, les impôts augmentent.", "#FFA53A", -1.6],
+  [-Infinity, "Très dégradées", "Hôpital et écoles en grande difficulté.", "#E8604F", -3],
+];
+const NATURE = [["Correct", "#8CCB3C"], ["Inquiétant", "#FFA53A"], ["Catastrophique", "#E8604F"]];
 const EQUIPES = [
   ["Rouge", "#E2412B", "#A82A1C"], ["Bleu", "#2E86C9", "#1D5C94"], ["Vert", "#4DAF5E", "#2F7D3F"],
   ["Jaune", "#FFD23F", "#D48C0A"], ["Orange", "#FF8A1F", "#D4540A"], ["Rose", "#F27DB2", "#C24482"],
@@ -146,13 +180,26 @@ const PIECE = svg('<circle cx="12" cy="12" r="10" fill="#FFD23F" stroke="#1A2240
 const FEUILLE = svg('<path d="M3 21C2 9 9 3 21 3c1 12-6 18-14 16" fill="#8CCB3C" stroke="#1A2240" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 22C6 15 10 11 15 8" fill="none" stroke="#1A2240" stroke-width="1.8" stroke-linecap="round"/>');
 const COMPTEURS = [["production", "Production", ECLAIR], ["cout", "Coût", PIECE], ["impact", "Impact", FEUILLE]];
 
+// ---- Conséquences d'un score ----
+const signer = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x);
+function consequences(i, s) {
+  const n = NIVEAUX[i], ecart = n.energie - s.cout, coupures = s.production < n.production;
+  let v = VIE.findIndex(x => ecart >= x[0]);
+  if (coupures) v = Math.min(VIE.length - 1, v + 1);   // production trop basse : un cran de moins
+  const e = s.impact <= n.impact[0] ? 0 : s.impact <= n.impact[1] ? 1 : 2;
+  return { ecart, coupures, trop: s.cout > n.maximum, vie: VIE[v], nature: NATURE[e], texteNature: n.nature[e] };
+}
+const visage = k => svg(`<circle cx="12" cy="12" r="10.4" fill="#FFF6DE" stroke="#1A2240" stroke-width="1.6"/><circle cx="8.4" cy="9.6" r="1.5" fill="#1A2240"/><circle cx="15.6" cy="9.6" r="1.5" fill="#1A2240"/><path d="M7 ${15.5 - k * .6}Q12 ${15.5 + k * 1.5} 17 ${15.5 - k * .6}" fill="none" stroke="#1A2240" stroke-width="1.8" stroke-linecap="round"/>`);
+const blocs = c => `<div class="csq" style="background:${c.vie[3]}">${visage(c.vie[4])}<div><small>Conditions de vie (écart ${signer(c.ecart)})</small><strong>${c.vie[1]}</strong>${c.vie[2]}${c.coupures ? "<em>Coupures de courant : un cran de moins</em>" : ""}</div></div>
+  <div class="csq" style="background:${c.nature[1]}">${FEUILLE}<div><small>Environnement</small><strong>${c.nature[0]}</strong>${c.texteNature}</div></div>`;
+
 // ---- Scores, gardés dans l'appareil si la page est fermée ----
 const CLE = "jeu-des-centrales-score";
-const vierge = () => ({ niveau: 0, scores: NIVEAUX.map(() => ({ production: 0, cout: 0, impact: 0 })) });
+const vierge = () => ({ niveau: 0, valide: [], scores: NIVEAUX.map(() => ({ production: 0, cout: 0, impact: 0 })) });
 let etat = vierge();
 try {
   const lu = JSON.parse(localStorage.getItem(CLE));
-  if (lu && NIVEAUX[lu.niveau] && lu.scores.length === 3 && lu.scores.every(s => COMPTEURS.every(([k]) => Number.isInteger(s[k]) && s[k] >= 0))) etat = lu;
+  if (lu && NIVEAUX[lu.niveau] && lu.scores.length === 3 && lu.scores.every(s => COMPTEURS.every(([k]) => Number.isInteger(s[k]) && s[k] >= 0))) etat = { ...lu, valide: lu.valide || [] };
 } catch (e) {}
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} };
 
@@ -181,12 +228,17 @@ function afficher() {
   if (manque <= 0) dire("production", "✓ Production atteinte", "ok");
   else dire("production", `Encore ${manque} à produire`);
   if (s.cout > n.maximum) dire("cout", "Trop cher : retirez des cartes", "non");
-  else dire("cout", `Écart de budget : ${ecart > 0 ? "+" : ecart < 0 ? "−" : ""}${Math.abs(ecart)}`);
+  else dire("cout", `Écart de budget : ${signer(ecart)}`);
   dire("impact", "Dégâts sur la nature");
+  const valide = !!etat.valide[etat.niveau];
+  $("valider").hidden = valide; $("bilan").hidden = !valide;
+  $("valider").disabled = s.cout > n.maximum || !(s.production || s.cout || s.impact);
+  $("bilan").innerHTML = valide ? blocs(consequences(etat.niveau, s)) : "";
 }
 function changer(k, d) {
   const s = etat.scores[etat.niveau];
   s[k] = Math.max(0, Math.min(99, s[k] + d));
+  etat.valide[etat.niveau] = false;   // score modifié : à valider de nouveau
   garder(); afficher();
 }
 
@@ -209,27 +261,34 @@ $("niveaux").addEventListener("click", e => {
   if (b) { etat.niveau = +b.dataset.n; garder(); afficher(); }
 });
 
+$("valider").addEventListener("click", () => {
+  etat.valide[etat.niveau] = true; garder(); afficher();
+  $("bilan").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
 // ---- Navigation : l'équipe est dans l'adresse, le bouton « retour » du téléphone fonctionne ----
-let annuler;
-function nouvelleAuRepos() { clearTimeout(annuler); $("nouvelle").classList.remove("sur"); $("nouvelle").textContent = "Nouvelle partie"; }
+// Bouton d'effacement : un second appui confirme
+function confirmer(id, texte, question, agir) {
+  const b = $(id); let minut;
+  const repos = () => { clearTimeout(minut); b.classList.remove("sur"); b.textContent = texte; };
+  b.addEventListener("click", () => {
+    if (b.classList.contains("sur")) { repos(); agir(); return; }
+    b.classList.add("sur"); b.textContent = question; minut = setTimeout(repos, 4000);
+  });
+}
+confirmer("nouvelle", "Nouvelle partie", "Effacer tous les scores ?", () => { etat = vierge(); garder(); page(); });
+
 function page() {
   stop();
   const i = +(location.hash.match(/^#equipe-([1-6])$/) || [])[1] || 0, q = EQUIPES[i - 1], st = document.documentElement.style;
   $("accueil").hidden = !!q; $("score").hidden = !q;
   if (q) { st.setProperty("--c", q[1]); st.setProperty("--f", q[2]); $("nomEquipe").textContent = "Équipe " + i; afficher(); }
-  else {
-    st.removeProperty("--c"); st.removeProperty("--f"); nouvelleAuRepos();
-    $("nouvelle").hidden = !etat.scores.some(s => s.production || s.cout || s.impact);
-  }
+  else { st.removeProperty("--c"); st.removeProperty("--f"); }
+  $("nouvelle").hidden = !etat.scores.some(s => s.production || s.cout || s.impact);
   scrollTo(0, 0);
 }
 $("equipes").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) location.hash = "equipe-" + b.dataset.e; });
 $("retour").addEventListener("click", () => { location.hash = ""; });
-$("nouvelle").addEventListener("click", () => {
-  const b = $("nouvelle");
-  if (!b.classList.contains("sur")) { b.classList.add("sur"); b.textContent = "Effacer tous les scores ?"; annuler = setTimeout(nouvelleAuRepos, 4000); return; }
-  etat = vierge(); garder(); page();
-});
 window.addEventListener("hashchange", page);
 page();
 </script>
