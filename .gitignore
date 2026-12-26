@@ -1,0 +1,4 @@
+# Seul le compteur de score va sur GitHub : tout le reste est ignoré
+/*
+!/.gitignore
+!/Compteur de score.html
