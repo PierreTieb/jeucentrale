@@ -101,7 +101,7 @@
   .csq > svg { width: 50px; height: 50px; flex: none; }
   .csq small { display: block; font-size: 13px; font-weight: 700; }
   .csq strong { display: block; font: 400 25px/1.1 'Bangers', sans-serif; letter-spacing: .03em; }
-  .csq em { display: block; font-style: normal; font-weight: 700; font-size: 13px; margin-top: 2px; }
+  .csq.quota { background: #D9DCE4; grid-column: 1 / -1; }
   #bilan .csq { box-shadow: 5px 5px 0 var(--encre); }
 
   .lien { background: var(--creme); border: 3px solid var(--encre); border-radius: 10px; min-height: 44px; padding: 0 16px; font-weight: 600; }
@@ -183,14 +183,14 @@ const COMPTEURS = [["production", "Production", ECLAIR], ["cout", "Coût", PIECE
 // ---- Conséquences d'un score ----
 const signer = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x);
 function consequences(i, s) {
-  const n = NIVEAUX[i], ecart = n.energie - s.cout, coupures = s.production < n.production;
-  let v = VIE.findIndex(x => ecart >= x[0]);
-  if (coupures) v = Math.min(VIE.length - 1, v + 1);   // production trop basse : un cran de moins
+  const n = NIVEAUX[i], ecart = n.energie - s.cout;
+  const v = VIE.findIndex(x => ecart >= x[0]);
   const e = s.impact <= n.impact[0] ? 0 : s.impact <= n.impact[1] ? 1 : 2;
-  return { ecart, coupures, trop: s.cout > n.maximum, vie: VIE[v], nature: NATURE[e], texteNature: n.nature[e] };
+  return { ecart, manque: Math.max(0, n.production - s.production), trop: s.cout > n.maximum, vie: VIE[v], nature: NATURE[e], texteNature: n.nature[e] };
 }
 const visage = k => svg(`<circle cx="12" cy="12" r="10.4" fill="#FFF6DE" stroke="#1A2240" stroke-width="1.6"/><circle cx="8.4" cy="9.6" r="1.5" fill="#1A2240"/><circle cx="15.6" cy="9.6" r="1.5" fill="#1A2240"/><path d="M7 ${15.5 - k * .6}Q12 ${15.5 + k * 1.5} 17 ${15.5 - k * .6}" fill="none" stroke="#1A2240" stroke-width="1.8" stroke-linecap="round"/>`);
-const blocs = c => `<div class="csq" style="background:${c.vie[3]}">${visage(c.vie[4])}<div><small>Conditions de vie (écart ${signer(c.ecart)})</small><strong>${c.vie[1]}</strong>${c.vie[2]}${c.coupures ? "<em>Coupures de courant : un cran de moins</em>" : ""}</div></div>
+// Production trop basse : l'équipe n'a pas terminé, elle n'a pas de bilan
+const blocs = c => c.manque ? `<div class="csq quota">${ECLAIR}<div><small>Pas de bilan</small><strong>Quota non rempli</strong>Production insuffisante : il manque ${c.manque}. L’équipe n’a pas terminé ce niveau.</div></div>` : `<div class="csq" style="background:${c.vie[3]}">${visage(c.vie[4])}<div><small>Conditions de vie (écart ${signer(c.ecart)})</small><strong>${c.vie[1]}</strong>${c.vie[2]}</div></div>
   <div class="csq" style="background:${c.nature[1]}">${FEUILLE}<div><small>Environnement</small><strong>${c.nature[0]}</strong>${c.texteNature}</div></div>`;
 
 // ---- Scores, gardés dans l'appareil si la page est fermée ----
